@@ -1,0 +1,52 @@
+[19-Mar-2026 02:21:35 UTC] PHP Fatal error:  Uncaught WpOrg\Requests\Exception\Http\Status403: 403 Forbidden in C:\Users\leona\Local Sites\ambc\app\public\wp-content\plugins\elementor\modules\cloud-library\module.php:207
+Stack trace:
+#0 C:\Users\leona\Local Sites\ambc\app\public\wp-content\plugins\elementor\modules\cloud-library\module.php(57): Elementor\Modules\CloudLibrary\Module->is_screenshot_proxy_mode(Array)
+#1 C:\Users\leona\Local Sites\ambc\app\public\wp-content\plugins\elementor\core\base\module.php(86): Elementor\Modules\CloudLibrary\Module->__construct()
+#2 C:\Users\leona\Local Sites\ambc\app\public\wp-content\plugins\elementor\core\modules-manager.php(64): Elementor\Core\Base\Module::instance()
+#3 C:\Users\leona\Local Sites\ambc\app\public\wp-content\plugins\elementor\includes\plugin.php(704): Elementor\Core\Modules_Manager->__construct()
+#4 C:\Users\leona\Local Sites\ambc\app\public\wp-content\plugins\elementor\includes\plugin.php(622): Elementor\Plugin->init_components()
+#5 C:\Users\leona\Local Sites\ambc\app\public\wp-includes\class-wp-hook.php(341): Elementor\Plugin->init('')
+#6 C:\Users\leona\Local Sites\ambc\app\public\wp-includes\class-wp-hook.php(365): WP_Hook->apply_filters(NULL, Array)
+#7 C:\Users\leona\Local Sites\ambc\app\public\wp-includes\plugin.php(522): WP_Hook->do_action(Array)
+#8 C:\Users\leona\Local Sites\ambc\app\public\wp-settings.php(742): do_action('init')
+#9 C:\Users\leona\Local Sites\ambc\app\public\wp-config.php(103): require_once('C:\\Users\\leona\\...')
+#10 C:\Users\leona\Local Sites\ambc\app\public\wp-load.php(50): require_once('C:\\Users\\leona\\...')
+#11 C:\Users\leona\Local Sites\ambc\app\public\wp-blog-header.php(13): require_once('C:\\Users\\leona\\...')
+#12 C:\Users\leona\Local Sites\ambc\app\public\index.php(17): require('C:\\Users\\leona\\...')
+#13 {main}
+  thrown in C:\Users\leona\Local Sites\ambc\app\public\wp-content\plugins\elementor\modules\cloud-library\module.php on line 207
+[19-Mar-2026 02:21:35 UTC] PHP Fatal error:  Uncaught WpOrg\Requests\Exception\Http\Status403: 403 Forbidden in C:\Users\leona\Local Sites\ambc\app\public\wp-content\plugins\elementor\modules\cloud-library\module.php:207
+Stack trace:
+#0 C:\Users\leona\Local Sites\ambc\app\public\wp-content\plugins\elementor\modules\cloud-library\module.php(57): Elementor\Modules\CloudLibrary\Module->is_screenshot_proxy_mode(Array)
+#1 C:\Users\leona\Local Sites\ambc\app\public\wp-content\plugins\elementor\core\base\module.php(86): Elementor\Modules\CloudLibrary\Module->__construct()
+#2 C:\Users\leona\Local Sites\ambc\app\public\wp-content\plugins\elementor\core\modules-manager.php(64): Elementor\Core\Base\Module::instance()
+#3 C:\Users\leona\Local Sites\ambc\app\public\wp-content\plugins\elementor\includes\plugin.php(704): Elementor\Core\Modules_Manager->__construct()
+#4 C:\Users\leona\Local Sites\ambc\app\public\wp-content\plugins\elementor\includes\plugin.php(622): Elementor\Plugin->init_components()
+#5 C:\Users\leona\Local Sites\ambc\app\public\wp-includes\class-wp-hook.php(341): Elementor\Plugin->init('')
+#6 C:\Users\leona\Local Sites\ambc\app\public\wp-includes\class-wp-hook.php(365): WP_Hook->apply_filters(NULL, Array)
+#7 C:\Users\leona\Local Sites\ambc\app\public\wp-includes\plugin.php(522): WP_Hook->do_action(Array)
+#8 C:\Users\leona\Local Sites\ambc\app\public\wp-settings.php(742): do_action('init')
+#9 C:\Users\leona\Local Sites\ambc\app\public\wp-config.php(103): require_once('C:\\Users\\leona\\...')
+#10 C:\Users\leona\Local Sites\ambc\app\public\wp-load.php(50): require_once('C:\\Users\\leona\\...')
+#11 C:\Users\leona\Local Sites\ambc\app\public\wp-blog-header.php(13): require_once('C:\\Users\\leona\\...')
+#12 C:\Users\leona\Local Sites\ambc\app\public\index.php(17): require('C:\\Users\\leona\\...')
+#13 {main}
+  thrown in C:\Users\leona\Local Sites\ambc\app\public\wp-content\plugins\elementor\modules\cloud-library\module.php on line 207
+[19-Mar-2026 02:21:35 UTC] PHP Fatal error:  Uncaught WpOrg\Requests\Exception\Http\Status403: 403 Forbidden in C:\Users\leona\Local Sites\ambc\app\public\wp-content\plugins\elementor\modules\cloud-library\module.php:207
+Stack trace:
+#0 C:\Users\leona\Local Sites\ambc\app\public\wp-content\plugins\elementor\modules\cloud-library\module.php(57): Elementor\Modules\CloudLibrary\Module->is_screenshot_proxy_mode(Array)
+#1 C:\Users\leona\Local Sites\ambc\app\public\wp-content\plugins\elementor\core\base\module.php(86): Elementor\Modules\CloudLibrary\Module->__construct()
+#2 C:\Users\leona\Local Sites\ambc\app\public\wp-content\plugins\elementor\core\modules-manager.php(64): Elementor\Core\Base\Module::instance()
+#3 C:\Users\leona\Local Sites\ambc\app\public\wp-content\plugins\elementor\includes\plugin.php(704): Elementor\Core\Modules_Manager->__construct()
+#4 C:\Users\leona\Local Sites\ambc\app\public\wp-content\plugins\elementor\includes\plugin.php(622): Elementor\Plugin->init_components()
+#5 C:\Users\leona\Local Sites\ambc\app\public\wp-includes\class-wp-hook.php(341): Elementor\Plugin->init('')
+#6 C:\Users\leona\Local Sites\ambc\app\public\wp-includes\class-wp-hook.php(365): WP_Hook->apply_filters(NULL, Array)
+#7 C:\Users\leona\Local Sites\ambc\app\public\wp-includes\plugin.php(522): WP_Hook->do_action(Array)
+#8 C:\Users\leona\Local Sites\ambc\app\public\wp-settings.php(742): do_action('init')
+#9 C:\Users\leona\Local Sites\ambc\app\public\wp-config.php(103): require_once('C:\\Users\\leona\\...')
+#10 C:\Users\leona\Local Sites\ambc\app\public\wp-load.php(50): require_once('C:\\Users\\leona\\...')
+#11 C:\Users\leona\Local Sites\ambc\app\public\wp-blog-header.php(13): require_once('C:\\Users\\leona\\...')
+#12 C:\Users\leona\Local Sites\ambc\app\public\index.php(17): require('C:\\Users\\leona\\...')
+#13 {main}
+  thrown in C:\Users\leona\Local Sites\ambc\app\public\wp-content\plugins\elementor\modules\cloud-library\module.php on line 207
+[10-Apr-2026 23:53:07 UTC] Erro de evento de reagendamento do cron para o gancho: wp_update_plugins, código de erro: could_not_set, mensagem de erro: Não foi possível salvar a lista de evento do cron, dados: {"schedule":"twicedaily","args":[],"interval":43200}
