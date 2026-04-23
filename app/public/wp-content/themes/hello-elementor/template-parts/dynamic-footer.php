@@ -1,61 +1,71 @@
 <?php
 /**
- * The template for displaying footer.
+ * AMBC — Footer global (claro por padrão, escuro na página Notícias)
  *
  * @package HelloElementor
  */
-if ( ! defined( 'ABSPATH' ) ) {
-	exit; // Exit if accessed directly.
-}
+if ( ! defined( 'ABSPATH' ) ) exit;
 
-$is_editor = isset( $_GET['elementor-preview'] );
-$site_name = get_bloginfo( 'name' );
-$tagline   = get_bloginfo( 'description', 'display' );
-$footer_class = did_action( 'elementor/loaded' ) ? hello_get_footer_layout_class() : '';
-$footer_nav_menu = wp_nav_menu( [
-	'theme_location' => 'menu-2',
-	'fallback_cb' => false,
-	'container' => false,
-	'echo' => false,
-] );
+$instagram_url = get_option( 'ambc_instagram_url', '' );
+$home_url      = esc_url( home_url( '/' ) );
+$year          = date( 'Y' );
+
+$use_dark     = is_singular( 'noticia' ) || is_post_type_archive( 'noticia' );
+$footer_class = $use_dark ? 'ambc-footer ambc-footer--dark' : 'ambc-footer ambc-footer--light';
 ?>
-<footer id="site-footer" class="site-footer dynamic-footer <?php echo esc_attr( $footer_class ); ?>">
-	<div class="footer-inner">
-		<div class="site-branding show-<?php echo esc_attr( hello_elementor_get_setting( 'hello_footer_logo_type' ) ); ?>">
-			<?php if ( has_custom_logo() && ( 'title' !== hello_elementor_get_setting( 'hello_footer_logo_type' ) || $is_editor ) ) : ?>
-				<div class="site-logo <?php echo esc_attr( hello_show_or_hide( 'hello_footer_logo_display' ) ); ?>">
-					<?php the_custom_logo(); ?>
-				</div>
-			<?php endif;
+<footer class="<?php echo esc_attr( $footer_class ); ?>" id="ambc-footer">
 
-			if ( $site_name && ( 'logo' !== hello_elementor_get_setting( 'hello_footer_logo_type' ) ) || $is_editor ) : ?>
-				<div class="site-title <?php echo esc_attr( hello_show_or_hide( 'hello_footer_logo_display' ) ); ?>">
-					<a href="<?php echo esc_url( home_url( '/' ) ); ?>" title="<?php echo esc_attr__( 'Home', 'hello-elementor' ); ?>" rel="home">
-						<?php echo esc_html( $site_name ); ?>
-					</a>
-				</div>
-			<?php endif;
+    <div class="ambc-footer__inner">
 
-			if ( $tagline || $is_editor ) : ?>
-				<p class="site-description <?php echo esc_attr( hello_show_or_hide( 'hello_footer_tagline_display' ) ); ?>">
-					<?php echo esc_html( $tagline ); ?>
-				</p>
-			<?php endif; ?>
-		</div>
+        <!-- Topo: brand + nav -->
+        <div class="ambc-footer__top">
 
-		<?php if ( $footer_nav_menu ) : ?>
-			<nav class="site-navigation <?php echo esc_attr( hello_show_or_hide( 'hello_footer_menu_display' ) ); ?>" aria-label="<?php echo esc_attr__( 'Footer menu', 'hello-elementor' ); ?>">
-				<?php
-				// PHPCS - escaped by WordPress with "wp_nav_menu"
-				echo $footer_nav_menu; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-				?>
-			</nav>
-		<?php endif; ?>
+            <div class="ambc-footer__brand">
+                <span class="ambc-footer__brand-label">AMBC</span>
+                <h3 class="ambc-footer__brand-name">Bairro Califórnia</h3>
+                <p class="ambc-footer__brand-desc">
+                    Associação de Moradores do<br>
+                    Bairro Califórnia – Nova Santa Rita/RS
+                </p>
+            </div>
 
-		<?php if ( '' !== hello_elementor_get_setting( 'hello_footer_copyright_text' ) || $is_editor ) : ?>
-			<div class="copyright <?php echo esc_attr( hello_show_or_hide( 'hello_footer_copyright_display' ) ); ?>">
-				<p><?php echo wp_kses_post( hello_elementor_get_setting( 'hello_footer_copyright_text' ) ); ?></p>
-			</div>
-		<?php endif; ?>
-	</div>
+            <nav class="ambc-footer__nav" aria-label="Links do rodapé">
+                <a href="<?php echo $home_url; ?>">Início</a>
+                <a href="<?php echo $home_url; ?>avisos">Mural de Avisos</a>
+                <a href="<?php echo $home_url; ?>noticias">Notícias</a>
+                <a href="<?php echo $home_url; ?>atas">Atas</a>
+                <?php if ( $instagram_url ) : ?>
+                <a href="<?php echo esc_url( $instagram_url ); ?>" target="_blank" rel="noopener">Instagram</a>
+                <?php endif; ?>
+            </nav>
+
+        </div>
+
+        <!-- Divisor -->
+        <div class="ambc-footer__divider"></div>
+
+        <!-- Rodapé: copyright + ícone social -->
+        <div class="ambc-footer__bottom">
+            <p>© <?php echo $year; ?> AMBC – Bairro Califórnia. Todos os direitos reservados.</p>
+
+            <?php if ( $instagram_url ) : ?>
+            <a href="<?php echo esc_url( $instagram_url ); ?>"
+               class="ambc-footer__social"
+               target="_blank" rel="noopener"
+               aria-label="Instagram">
+                <!-- Instagram icon -->
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="1.75"
+                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+                </svg>
+            </a>
+            <?php endif; ?>
+        </div>
+
+    </div>
+
 </footer>
+<?php
