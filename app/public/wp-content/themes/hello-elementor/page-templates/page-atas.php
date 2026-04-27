@@ -44,9 +44,8 @@ $page_url = get_permalink();
 <!-- ── CABEÇALHO ── -->
 <div class="ambc-atas-header">
     <div class="ambc-atas-header__inner">
-        <h1>Atas e Transparência</h1>
-        <p>Acesse os registros oficiais das reuniões da Associação de Moradores do Bairro Califórnia.<br>
-           Nosso compromisso é com a transparência e participação de todos os associados.</p>
+        <h1><?php echo esc_html( ambc_opt( 'atas_titulo', 'Atas e Transparência' ) ); ?></h1>
+        <p><?php echo esc_html( ambc_opt( 'atas_desc', 'Acesse os registros oficiais das reuniões da Associação de Moradores do Bairro Califórnia. Nosso compromisso é com a transparência e participação de todos os associados.' ) ); ?></p>
     </div>
 </div>
 
@@ -183,33 +182,25 @@ $page_url = get_permalink();
         <!-- CARD LATERAL -->
         <aside class="ambc-atas-sidebar">
             <div class="ambc-compromisso">
-                <h3>Compromisso com o Morador</h3>
-                <p>A AMBC publica todas as atas de reuniões para garantir total transparência na gestão do Bairro Califórnia. Cada decisão tomada em assembleia está registrada aqui.</p>
+                <h3><?php echo esc_html( ambc_opt( 'compromisso_titulo', 'Compromisso com o Morador' ) ); ?></h3>
+                <p><?php echo esc_html( ambc_opt( 'compromisso_desc', 'A AMBC publica todas as atas de reuniões para garantir total transparência na gestão do Bairro Califórnia. Cada decisão tomada em assembleia está registrada aqui.' ) ); ?></p>
 
+                <?php
+                $feats = [
+                    ambc_opt( 'compromisso_feat1', 'Atas publicadas em até 15 dias' ),
+                    ambc_opt( 'compromisso_feat2', 'Documentos em formato PDF' ),
+                    ambc_opt( 'compromisso_feat3', 'Histórico completo disponível' ),
+                ];
+                foreach ( $feats as $feat ) : ?>
                 <div class="ambc-compromisso__feature">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
                          stroke="var(--accent)" stroke-width="2"
                          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <polyline points="20 6 9 17 4 12"/>
                     </svg>
-                    <span>Atas publicadas em até 15 dias</span>
+                    <span><?php echo esc_html( $feat ); ?></span>
                 </div>
-                <div class="ambc-compromisso__feature">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
-                         stroke="var(--accent)" stroke-width="2"
-                         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <polyline points="20 6 9 17 4 12"/>
-                    </svg>
-                    <span>Documentos em formato PDF</span>
-                </div>
-                <div class="ambc-compromisso__feature">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
-                         stroke="var(--accent)" stroke-width="2"
-                         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <polyline points="20 6 9 17 4 12"/>
-                    </svg>
-                    <span>Histórico completo disponível</span>
-                </div>
+                <?php endforeach; ?>
             </div>
         </aside>
 

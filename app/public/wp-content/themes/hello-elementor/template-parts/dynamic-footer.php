@@ -22,10 +22,9 @@ $footer_class = $use_dark ? 'ambc-footer ambc-footer--dark' : 'ambc-footer ambc-
 
             <div class="ambc-footer__brand">
                 <span class="ambc-footer__brand-label">AMBC</span>
-                <h3 class="ambc-footer__brand-name">Bairro Califórnia</h3>
+                <h3 class="ambc-footer__brand-name"><?php echo esc_html( ambc_opt( 'footer_nome', 'Bairro Califórnia' ) ); ?></h3>
                 <p class="ambc-footer__brand-desc">
-                    Associação de Moradores do<br>
-                    Bairro Califórnia – Nova Santa Rita/RS
+                    <?php echo nl2br( esc_html( ambc_opt( 'footer_desc', "Associação de Moradores do\nBairro Califórnia – Nova Santa Rita/RS" ) ) ); ?>
                 </p>
             </div>
 
@@ -46,7 +45,7 @@ $footer_class = $use_dark ? 'ambc-footer ambc-footer--dark' : 'ambc-footer ambc-
 
         <!-- Rodapé: copyright + ícone social -->
         <div class="ambc-footer__bottom">
-            <p>© <?php echo $year; ?> AMBC – Bairro Califórnia. Todos os direitos reservados.</p>
+            <p>© <?php echo $year; ?> <?php echo esc_html( ambc_opt( 'footer_copy', 'AMBC – Bairro Califórnia. Todos os direitos reservados.' ) ); ?></p>
 
             <?php if ( $instagram_url ) : ?>
             <a href="<?php echo esc_url( $instagram_url ); ?>"

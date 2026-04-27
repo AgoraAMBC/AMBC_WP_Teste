@@ -88,8 +88,8 @@ function ambc_tag_class( $post_id ) {
 <!-- Cabeçalho da página -->
 <div class="ambc-mural-header">
     <div class="ambc-mural-header__inner">
-        <h1>Mural de Avisos</h1>
-        <p>Fique por dentro dos comunicados, eventos e informações importantes do Bairro Califórnia.</p>
+        <h1><?php echo esc_html( ambc_opt( 'mural_titulo', 'Mural de Avisos' ) ); ?></h1>
+        <p><?php echo esc_html( ambc_opt( 'mural_desc', 'Fique por dentro dos comunicados, eventos e informações importantes do Bairro Califórnia.' ) ); ?></p>
     </div>
 </div>
 
@@ -128,8 +128,8 @@ function ambc_tag_class( $post_id ) {
             <?php $emergencia = get_option( 'ambc_emergencia', '' ); ?>
             <div class="ambc-emerg-card">
                 <div class="ambc-emerg-card__icon">📢</div>
-                <h4>Canal de Emergência</h4>
-                <p>Em caso de situação urgente no bairro, entre em contato com a associação.</p>
+                <h4><?php echo esc_html( ambc_opt( 'emerg_card_titulo', 'Canal de Emergência' ) ); ?></h4>
+                <p><?php echo esc_html( ambc_opt( 'emerg_card_desc', 'Em caso de situação urgente no bairro, entre em contato com a associação.' ) ); ?></p>
                 <?php if ( $emergencia ) : ?>
                 <a href="<?php echo esc_attr( $emergencia ); ?>" class="ambc-emerg-link">
                     Entrar em contato

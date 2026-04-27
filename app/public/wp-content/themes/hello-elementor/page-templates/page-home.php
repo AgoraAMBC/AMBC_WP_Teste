@@ -20,18 +20,17 @@ $home_url      = esc_url( home_url( '/' ) );
 
         <!-- Coluna texto -->
         <div class="ambc-hero__content">
-            <span class="ambc-hero__label">Associação de Moradores</span>
+            <span class="ambc-hero__label"><?php echo esc_html( ambc_opt( 'hero_label', 'Associação de Moradores' ) ); ?></span>
             <h1 class="ambc-hero__title">
-                Transparência e união para o nosso
-                <span>Bairro Califórnia.</span>
+                <?php echo esc_html( ambc_opt( 'hero_titulo', 'Transparência e união para o nosso' ) ); ?>
+                <span><?php echo esc_html( ambc_opt( 'hero_titulo_span', 'Bairro Califórnia.' ) ); ?></span>
             </h1>
             <p class="ambc-hero__desc">
-                Aqui você acompanha os avisos, notícias e atas da nossa associação.
-                Fique por dentro de tudo que acontece no nosso bairro.
+                <?php echo esc_html( ambc_opt( 'hero_desc', 'Aqui você acompanha os avisos, notícias e atas da nossa associação. Fique por dentro de tudo que acontece no nosso bairro.' ) ); ?>
             </p>
             <div class="ambc-hero__btns">
-                <a href="<?php echo $home_url; ?>avisos" class="ambc-btn ambc-btn--solid">Ver Avisos</a>
-                <a href="<?php echo $home_url; ?>atas"   class="ambc-btn ambc-btn--outline">Atas e Transparência</a>
+                <a href="<?php echo $home_url; ?>avisos" class="ambc-btn ambc-btn--solid"><?php echo esc_html( ambc_opt( 'hero_btn1_texto', 'Ver Avisos' ) ); ?></a>
+                <a href="<?php echo $home_url; ?>atas"   class="ambc-btn ambc-btn--outline"><?php echo esc_html( ambc_opt( 'hero_btn2_texto', 'Atas e Transparência' ) ); ?></a>
             </div>
         </div>
 
@@ -58,8 +57,8 @@ $home_url      = esc_url( home_url( '/' ) );
                     </svg>
                 </div>
                 <div>
-                    <h4>150 associados ativos</h4>
-                    <p>Unidos pelo Bairro Califórnia</p>
+                    <h4><?php echo esc_html( ambc_opt( 'hero_card_titulo', '150 associados ativos' ) ); ?></h4>
+                    <p><?php echo esc_html( ambc_opt( 'hero_card_desc', 'Unidos pelo Bairro Califórnia' ) ); ?></p>
                 </div>
             </div>
         </div>
@@ -75,8 +74,8 @@ $home_url      = esc_url( home_url( '/' ) );
 
         <div class="ambc-section__header">
             <div>
-                <h2>Destaques da Comunidade</h2>
-                <p>Os avisos mais importantes do momento</p>
+                <h2><?php echo esc_html( ambc_opt( 'destaques_titulo', 'Destaques da Comunidade' ) ); ?></h2>
+                <p><?php echo esc_html( ambc_opt( 'destaques_desc', 'Os avisos mais importantes do momento' ) ); ?></p>
             </div>
             <a href="<?php echo $home_url; ?>avisos" class="ambc-ver-todas">
                 Ver todos
@@ -192,8 +191,8 @@ $home_url      = esc_url( home_url( '/' ) );
                         <line x1="3"  y1="10" x2="21" y2="10"/>
                     </svg>
                 </div>
-                <h3>Próxima Assembleia</h3>
-                <p>Fique atento ao Mural de Avisos para a data e pauta da próxima reunião.</p>
+                <h3><?php echo esc_html( ambc_opt( 'assembleia_titulo', 'Próxima Assembleia' ) ); ?></h3>
+                <p><?php echo esc_html( ambc_opt( 'assembleia_desc', 'Fique atento ao Mural de Avisos para a data e pauta da próxima reunião.' ) ); ?></p>
                 <a href="<?php echo $home_url; ?>avisos?categoria=assembleias" class="ambc-btn ambc-btn--white">
                     Ver Avisos
                 </a>
@@ -211,8 +210,8 @@ $home_url      = esc_url( home_url( '/' ) );
 
         <div class="ambc-section__header">
             <div>
-                <h2>Últimas Atas</h2>
-                <p>Registros das reuniões da associação</p>
+                <h2><?php echo esc_html( ambc_opt( 'atas_secao_titulo', 'Últimas Atas' ) ); ?></h2>
+                <p><?php echo esc_html( ambc_opt( 'atas_secao_desc', 'Registros das reuniões da associação' ) ); ?></p>
             </div>
             <a href="<?php echo $home_url; ?>atas" class="ambc-ver-todas">
                 Ver todas
@@ -300,8 +299,8 @@ $home_url      = esc_url( home_url( '/' ) );
         <!-- Texto -->
         <div class="ambc-social__content">
             <span class="ambc-hero__label">Redes Sociais</span>
-            <h2>Siga o Bairro Califórnia no Instagram</h2>
-            <p>Acompanhe o dia a dia do bairro, eventos, fotos e novidades direto no nosso perfil.</p>
+            <h2><?php echo esc_html( ambc_opt( 'social_titulo', 'Siga o Bairro Califórnia no Instagram' ) ); ?></h2>
+            <p><?php echo esc_html( ambc_opt( 'social_desc', 'Acompanhe o dia a dia do bairro, eventos, fotos e novidades direto no nosso perfil.' ) ); ?></p>
 
             <div class="ambc-social__features">
                 <div class="ambc-social__feature">
@@ -315,8 +314,8 @@ $home_url      = esc_url( home_url( '/' ) );
                         </svg>
                     </div>
                     <div>
-                        <h4>Comunicação direta</h4>
-                        <p>Avisos e informações em tempo real</p>
+                        <h4><?php echo esc_html( ambc_opt( 'social_feat1_titulo', 'Comunicação direta' ) ); ?></h4>
+                        <p><?php echo esc_html( ambc_opt( 'social_feat1_desc', 'Avisos e informações em tempo real' ) ); ?></p>
                     </div>
                 </div>
                 <div class="ambc-social__feature">
@@ -330,8 +329,8 @@ $home_url      = esc_url( home_url( '/' ) );
                         </svg>
                     </div>
                     <div>
-                        <h4>Fotos do bairro</h4>
-                        <p>Registros de eventos e melhorias</p>
+                        <h4><?php echo esc_html( ambc_opt( 'social_feat2_titulo', 'Fotos do bairro' ) ); ?></h4>
+                        <p><?php echo esc_html( ambc_opt( 'social_feat2_desc', 'Registros de eventos e melhorias' ) ); ?></p>
                     </div>
                 </div>
                 <div class="ambc-social__feature">
@@ -346,14 +345,14 @@ $home_url      = esc_url( home_url( '/' ) );
                         </svg>
                     </div>
                     <div>
-                        <h4>Comunidade ativa</h4>
-                        <p>Participação de moradores e associados</p>
+                        <h4><?php echo esc_html( ambc_opt( 'social_feat3_titulo', 'Comunidade ativa' ) ); ?></h4>
+                        <p><?php echo esc_html( ambc_opt( 'social_feat3_desc', 'Participação de moradores e associados' ) ); ?></p>
                     </div>
                 </div>
             </div>
 
             <a href="<?php echo esc_url( $instagram_url ); ?>"
-               class="ambc-btn ambc-btn--insta"
+               class="ambc-btn ambc-btn--insta ambc-insta-btn--desktop"
                target="_blank" rel="noopener">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
                      stroke="currentColor" stroke-width="1.75"
@@ -385,6 +384,20 @@ $home_url      = esc_url( home_url( '/' ) );
                    aria-label="Ver no Instagram"></a>
             <?php endforeach; ?>
         </div>
+
+        <!-- Botão mobile: aparece abaixo das fotos -->
+        <a href="<?php echo esc_url( $instagram_url ); ?>"
+           class="ambc-btn ambc-btn--insta ambc-insta-btn--mobile"
+           target="_blank" rel="noopener">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="1.75"
+                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+            </svg>
+            Seguir no Instagram
+        </a>
 
     </div>
 </section>

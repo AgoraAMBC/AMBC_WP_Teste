@@ -39,8 +39,8 @@ $gi = 0;
 <!-- ── CABEÇALHO ── -->
 <div class="ambc-not-header">
     <div class="ambc-not-header__inner">
-        <p class="ambc-not-label">Informativo Comunitário</p>
-        <h1 class="ambc-not-h1">O que acontece no nosso <span>Bairro.</span></h1>
+        <p class="ambc-not-label"><?php echo esc_html( ambc_opt( 'noticias_label', 'Informativo Comunitário' ) ); ?></p>
+        <h1 class="ambc-not-h1"><?php echo esc_html( ambc_opt( 'noticias_titulo', 'O que acontece no nosso' ) ); ?> <span><?php echo esc_html( ambc_opt( 'noticias_titulo_span', 'Bairro.' ) ); ?></span></h1>
     </div>
 </div>
 
@@ -175,8 +175,8 @@ $gi = 0;
 
             <!-- Newsletter navy -->
             <div class="ambc-newsletter-card">
-                <h3>Fique por dentro do Bairro</h3>
-                <p>Receba as principais notícias e avisos diretamente no seu e-mail.</p>
+                <h3><?php echo esc_html( ambc_opt( 'newsletter_titulo', 'Fique por dentro do Bairro' ) ); ?></h3>
+                <p><?php echo esc_html( ambc_opt( 'newsletter_desc', 'Receba as principais notícias e avisos diretamente no seu e-mail.' ) ); ?></p>
                 <input type="email" class="ambc-nl-input" placeholder="Seu melhor e-mail">
                 <button class="ambc-nl-btn">Inscrever-se agora</button>
             </div>

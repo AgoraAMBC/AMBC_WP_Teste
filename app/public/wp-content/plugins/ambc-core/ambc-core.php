@@ -9,6 +9,8 @@
 
 defined( 'ABSPATH' ) || exit;
 
+require_once __DIR__ . '/includes/personalizar.php';
+
 // ──────────────────────────────────────────────
 // 1. CUSTOM POST TYPES
 // ──────────────────────────────────────────────
