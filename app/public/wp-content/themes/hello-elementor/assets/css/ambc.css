@@ -1118,6 +1118,8 @@ body {
     margin: 0;
 }
 
+.ambc-insta-btn--mobile { display: none; }
+
 /* Grid de fotos */
 .ambc-social__grid {
     display: grid;
@@ -1870,7 +1872,15 @@ body {
     .ambc-social__inner {
         grid-template-columns: 1fr;
         padding: 0 20px;
-        gap: 36px;
+        gap: 24px;
+    }
+
+    .ambc-insta-btn--desktop { display: none; }
+
+    .ambc-insta-btn--mobile {
+        display: inline-flex;
+        width: 100%;
+        justify-content: center;
     }
 
     /* Ata item mobile */
@@ -1918,11 +1928,16 @@ body {
     .ambc-atas-thead span:nth-child(2),
     .ambc-atas-thead span:nth-child(3),
     .ambc-ata-row > .ambc-ata-date,
-    .ambc-ata-row > div:nth-child(3) {
+    .ambc-ata-row > div:nth-child(4) {
         display: none;
     }
 
     .ambc-ata-actions { justify-content: flex-start; }
+
+    .ambc-pdf-btn {
+        padding: 10px 18px;
+        font-size: 13px;
+    }
 
     /* Mural mobile */
     .ambc-mural-header h1 { font-size: 28px; }
@@ -1971,6 +1986,28 @@ body {
     .ambc-social__inner {
         grid-template-columns: 1fr;
     }
+
+    /* Notícias — reduz padding excessivo de 80px */
+    .ambc-not-header { padding-left: 40px; padding-right: 40px; }
+    .ambc-not-body   { padding-left: 40px; padding-right: 40px; }
+    .ambc-not-layout { grid-template-columns: 1fr 260px; gap: 32px; }
+
+    /* Atas — reduz padding excessivo de 80px */
+    .ambc-atas-header { padding-left: 40px; padding-right: 40px; }
+    .ambc-atas-body   { padding-left: 40px; padding-right: 40px; }
+    .ambc-atas-layout { grid-template-columns: 1fr 220px; gap: 32px; }
+
+    /* Tabela de atas — colunas menores em tablet */
+    .ambc-atas-thead,
+    .ambc-ata-row {
+        grid-template-columns: 1fr 90px 110px 130px;
+    }
+
+    /* Mural — ajusta gap */
+    .ambc-mural-body__inner { gap: 28px; }
+
+    /* Aviso destaque — mantém 2 colunas mas reduz */
+    .ambc-aviso-featured { grid-template-columns: 1fr 1fr; }
 }
 
 /* ── SINGLE AVISO ───────────────────────────────────────────── */
@@ -2135,6 +2172,52 @@ body {
 @media (max-width: 600px) {
     .ambc-single-ata__pdf { flex-direction: column; align-items: flex-start; padding: 20px; }
     .ambc-single-ata__pdf-btn { width: 100%; justify-content: center; }
+}
+
+/* ── EXTRA PEQUENO (< 480px) ────────────────────────────────── */
+@media (max-width: 480px) {
+    /* Hero */
+    .ambc-hero__title  { font-size: 28px; }
+    .ambc-hero__desc   { font-size: 14px; }
+    .ambc-hero__btns   { flex-direction: column; }
+    .ambc-hero__btns .ambc-btn { width: 100%; justify-content: center; }
+
+    /* Seções */
+    .ambc-section__inner { padding: 0 16px; }
+
+    /* Notícias */
+    .ambc-not-h1      { font-size: 26px; }
+    .ambc-not-header  { padding: 28px 16px 12px; }
+    .ambc-not-body    { padding: 24px 16px 40px; }
+
+    /* Atas */
+    .ambc-atas-header h1 { font-size: 26px; }
+    .ambc-atas-header    { padding: 28px 16px 20px; }
+    .ambc-atas-body      { padding: 24px 16px 40px; }
+
+    /* Filtros atas — empilha verticalmente */
+    .ambc-atas-filters__form { flex-direction: column; align-items: stretch; }
+    .ambc-filter-sel         { width: 100%; }
+
+    /* Mural */
+    .ambc-mural-header h1       { font-size: 24px; }
+    .ambc-mural-header          { padding: 28px 0 24px; }
+    .ambc-mural-header__inner   { padding: 0 16px; }
+    .ambc-mural-body__inner     { padding: 0 16px; }
+
+    /* Cards aviso */
+    .ambc-aviso-featured__body  { padding: 20px 16px; }
+    .ambc-aviso-featured__footer { flex-direction: column; align-items: flex-start; gap: 10px; }
+
+    /* Footer */
+    .ambc-footer__inner { padding: 0 16px; }
+    .ambc-footer__bottom { padding: 16px 0; }
+
+    /* Navbar */
+    .ambc-navbar__inner { padding: 0 16px; }
+
+    /* Paginação */
+    .ambc-pg-btn { width: 32px; height: 32px; font-size: 12px; }
 }
 
 @media (max-width: 767px) {

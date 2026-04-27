@@ -69,10 +69,29 @@ $home_url   = esc_url( home_url( '/' ) );
     var btn    = document.querySelector('.ambc-navbar__toggle');
     var drawer = document.getElementById('ambc-drawer');
     if (!btn || !drawer) return;
+
+    function closeDrawer() {
+        drawer.classList.remove('is-open');
+        btn.setAttribute('aria-expanded', 'false');
+        drawer.setAttribute('aria-hidden', 'true');
+    }
+
     btn.addEventListener('click', function () {
         var open = drawer.classList.toggle('is-open');
         btn.setAttribute('aria-expanded', open);
         drawer.setAttribute('aria-hidden', !open);
+    });
+
+    // Fecha ao clicar fora
+    document.addEventListener('click', function (e) {
+        if (!drawer.contains(e.target) && !btn.contains(e.target)) {
+            closeDrawer();
+        }
+    });
+
+    // Fecha ao pressionar Esc
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeDrawer();
     });
 })();
 </script>
