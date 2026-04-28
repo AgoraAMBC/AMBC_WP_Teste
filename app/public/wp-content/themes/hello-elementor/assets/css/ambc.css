@@ -1046,7 +1046,13 @@ body {
     letter-spacing: -.01em;
 }
 
-.ambc-ata-item__action { flex-shrink: 0; }
+.ambc-ata-item__action {
+    flex-shrink: 0;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+}
 
 /* ── REDES SOCIAIS ──────────────────────────────────────────── */
 

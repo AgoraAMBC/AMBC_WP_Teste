@@ -35,13 +35,20 @@ $home_url      = esc_url( home_url( '/' ) );
         </div>
 
         <!-- Coluna imagem -->
+        <?php $hero_img = get_theme_mod( 'ambc_hero_imagem', '' ); ?>
         <div class="ambc-hero__img-wrap">
-            <div class="ambc-hero__img ambc-hero__img--tilt">
+            <div class="ambc-hero__img ambc-hero__img--tilt" <?php if ( $hero_img ) echo 'style="background:none;padding:0;overflow:hidden;"'; ?>>
+                <?php if ( $hero_img ) : ?>
+                    <img src="<?php echo esc_url( $hero_img ); ?>"
+                         alt="Foto do Bairro Califórnia"
+                         style="width:100%;height:100%;object-fit:cover;display:block;">
+                <?php else : ?>
                 <svg width="80" height="80" viewBox="0 0 24 24" fill="none"
                      stroke="#fff" stroke-width="1" opacity=".3" aria-hidden="true">
                     <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
                     <polyline points="9 22 9 12 15 12 15 22"/>
                 </svg>
+                <?php endif; ?>
             </div>
 
             <!-- Card flutuante -->
@@ -263,21 +270,17 @@ $home_url      = esc_url( home_url( '/' ) );
                         <h4><?php the_title(); ?></h4>
                     </div>
                     <div class="ambc-ata-item__action">
-                        <?php if ( $arquivo ) :
-                            if ( $restrita && ! is_user_logged_in() ) : ?>
-                                <a href="<?php echo esc_url( wp_login_url( get_permalink() ) ); ?>"
-                                   class="ambc-btn ambc-btn--outline ambc-btn--sm"
-                                   title="Acesso restrito — faça login">
-                                    🔒 Ver PDF
-                                </a>
-                            <?php else : ?>
-                                <a href="<?php echo esc_url( $arquivo ); ?>"
-                                   class="ambc-btn ambc-btn--solid ambc-btn--sm"
-                                   target="_blank" rel="noopener">
-                                    Download PDF
-                                </a>
-                            <?php endif;
-                        endif; ?>
+                        <a href="<?php the_permalink(); ?>"
+                           class="ambc-btn ambc-btn--outline ambc-btn--sm">
+                            Ver Ata
+                        </a>
+                        <?php if ( $arquivo ) : ?>
+                            <a href="<?php echo esc_url( $arquivo ); ?>"
+                               class="ambc-btn ambc-btn--solid ambc-btn--sm"
+                               target="_blank" rel="noopener">
+                                Download PDF
+                            </a>
+                        <?php endif; ?>
                     </div>
                 </div>
                 <?php endwhile; wp_reset_postdata(); ?>
@@ -365,25 +368,61 @@ $home_url      = esc_url( home_url( '/' ) );
             </a>
         </div>
 
-        <!-- Grid de fotos placeholder -->
-        <div class="ambc-social__grid">
-            <?php
-            $gradients = [
-                'linear-gradient(135deg,#f4a56a,#e8834a)',
-                'linear-gradient(135deg,#7cb87c,#5a9a5a)',
-                'linear-gradient(135deg,#8cb8c8,#6a9aaa)',
-                'linear-gradient(135deg,#3a5a4a,#2a4a3a)',
-                'linear-gradient(135deg,#c8dde8,#a0c0d0)',
-                'linear-gradient(135deg,#e8d8c8,#c8b8a8)',
-            ];
-            foreach ( $gradients as $g ) : ?>
-                <a href="<?php echo esc_url( $instagram_url ); ?>"
-                   class="ambc-social__photo"
-                   style="background:<?php echo $g; ?>"
-                   target="_blank" rel="noopener"
-                   aria-label="Ver no Instagram"></a>
-            <?php endforeach; ?>
-        </div>
+        <!-- Grid de fotos: feed real → galeria manual → placeholders -->
+        <?php
+        $shortcode   = get_theme_mod( 'ambc_social_shortcode', '' );
+        $fotos_man   = [];
+        for ( $i = 1; $i <= 6; $i++ ) {
+            $f = get_theme_mod( "ambc_social_foto_{$i}", '' );
+            if ( $f ) $fotos_man[] = $f;
+        }
+        $gradients = [
+            'linear-gradient(135deg,#f4a56a,#e8834a)',
+            'linear-gradient(135deg,#7cb87c,#5a9a5a)',
+            'linear-gradient(135deg,#8cb8c8,#6a9aaa)',
+            'linear-gradient(135deg,#3a5a4a,#2a4a3a)',
+            'linear-gradient(135deg,#c8dde8,#a0c0d0)',
+            'linear-gradient(135deg,#e8d8c8,#c8b8a8)',
+        ];
+        ?>
+
+        <?php if ( $shortcode ) : ?>
+            <!-- Opção 1: feed real do Instagram via shortcode -->
+            <div class="ambc-social__feed">
+                <?php echo do_shortcode( wp_kses_post( $shortcode ) ); ?>
+            </div>
+
+        <?php elseif ( $fotos_man ) : ?>
+            <!-- Opção 3: galeria manual de fotos -->
+            <div class="ambc-social__grid">
+                <?php foreach ( $fotos_man as $foto ) : ?>
+                    <a href="<?php echo esc_url( $instagram_url ); ?>"
+                       class="ambc-social__photo"
+                       style="background-image:url('<?php echo esc_url( $foto ); ?>');background-size:cover;background-position:center;"
+                       target="_blank" rel="noopener"
+                       aria-label="Ver no Instagram"></a>
+                <?php endforeach; ?>
+                <?php for ( $i = count( $fotos_man ); $i < 6; $i++ ) : ?>
+                    <a href="<?php echo esc_url( $instagram_url ); ?>"
+                       class="ambc-social__photo"
+                       style="background:<?php echo $gradients[ $i ]; ?>"
+                       target="_blank" rel="noopener"
+                       aria-label="Ver no Instagram"></a>
+                <?php endfor; ?>
+            </div>
+
+        <?php else : ?>
+            <!-- Fallback: quadrados coloridos -->
+            <div class="ambc-social__grid">
+                <?php foreach ( $gradients as $g ) : ?>
+                    <a href="<?php echo esc_url( $instagram_url ); ?>"
+                       class="ambc-social__photo"
+                       style="background:<?php echo $g; ?>"
+                       target="_blank" rel="noopener"
+                       aria-label="Ver no Instagram"></a>
+                <?php endforeach; ?>
+            </div>
+        <?php endif; ?>
 
         <!-- Botão mobile: aparece abaixo das fotos -->
         <a href="<?php echo esc_url( $instagram_url ); ?>"
