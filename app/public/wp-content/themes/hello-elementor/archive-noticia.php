@@ -166,14 +166,6 @@ $gi = 0;
                 </form>
             </div>
 
-            <!-- Newsletter navy -->
-            <div class="ambc-newsletter-card">
-                <h3>Fique por dentro do Bairro</h3>
-                <p>Receba as principais notícias e avisos diretamente no seu e-mail.</p>
-                <input type="email" class="ambc-nl-input" placeholder="Seu melhor e-mail">
-                <button class="ambc-nl-btn">Inscrever-se agora</button>
-            </div>
-
             <!-- Notícias recentes -->
             <?php if ( $recentes->have_posts() ) : ?>
             <div class="ambc-cats-box">

@@ -1,6 +1,6 @@
 <?php
 /**
- * AMBC — Footer global (claro por padrão, escuro na página Notícias)
+ * AMBC — Footer global
  *
  * @package HelloElementor
  */
@@ -10,8 +10,7 @@ $instagram_url = get_option( 'ambc_instagram_url', '' );
 $home_url      = esc_url( home_url( '/' ) );
 $year          = date( 'Y' );
 
-$use_dark     = is_singular( 'noticia' ) || is_post_type_archive( 'noticia' );
-$footer_class = $use_dark ? 'ambc-footer ambc-footer--dark' : 'ambc-footer ambc-footer--light';
+$footer_class = 'ambc-footer ambc-footer--dark';
 ?>
 <footer class="<?php echo esc_attr( $footer_class ); ?>" id="ambc-footer">
 
