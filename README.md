@@ -1,6 +1,19 @@
-# Portal AMBC — Bairro Califórnia
+﻿# Portal AMBC — Bairro Califórnia
 
-Site oficial da Associação de Moradores do Bairro Califórnia (Nova Santa Rita/RS), desenvolvido em WordPress com tema Hello Elementor customizado.
+Site oficial da **Associação de Moradores do Bairro Califórnia** (Nova Santa Rita/RS), desenvolvido em WordPress com tema Hello Elementor customizado.
+
+🌐 **Site no ar:** [https://ambc-rs.com.br](https://ambc-rs.com.br/)
+
+---
+
+## Ecossistema AMBC
+
+O projeto é composto por dois sistemas complementares:
+
+| Sistema | Descrição | Link |
+|---------|-----------|------|
+| 🌐 **Este repositório** | Site institucional em WordPress — comunicação pública, avisos, notícias e atas para moradores | [ambc-rs.com.br](https://ambc-rs.com.br/) |
+| ⚙️ **Sistema de Gestão** | Painel administrativo interno — associados, financeiro, dependentes e configurações | [AgoraAMBC/AMBC](https://github.com/AgoraAMBC/AMBC) |
 
 ---
 
@@ -69,7 +82,7 @@ Atas aparecem na página **Atas e Transparência** do site.
    - **PDF da Ata** — clique em **Selecionar PDF**, faça upload do arquivo e clique em "Usar este arquivo"
 4. Clique em **Publicar**
 
-> **Atenção:** Todas as atas publicadas aqui são **públicas**. Documentos restritos devem ser gerenciados pelo sistema de gestão interno.
+> **Atenção:** Todas as atas publicadas aqui são **públicas**. Documentos restritos devem ser gerenciados pelo [sistema de gestão interno](https://github.com/AgoraAMBC/AMBC).
 
 ---
 
@@ -91,7 +104,7 @@ Em **Configurações → AMBC** no painel do WordPress:
 
 | Item | Valor |
 |------|-------|
-| Plataforma | Local by Flywheel |
+| Plataforma | Local (by WP Engine) |
 | PHP | 8.x |
 | Banco de dados | MySQL — usuário `root`, banco `local` |
 | `WP_ENVIRONMENT_TYPE` | `local` |
@@ -119,25 +132,25 @@ app/public/
   wp-content/
     plugins/
       ambc-core/
-        ambc-core.php                ← plugin principal (CPTs, meta boxes, settings)
+        ambc-core.php                <- plugin principal (CPTs, meta boxes, settings)
 
     themes/
       hello-elementor/
-        assets/css/ambc.css          ← todos os estilos do portal
+        assets/css/ambc.css          <- todos os estilos do portal
         template-parts/
-          dynamic-header.php         ← navbar com hamburguer mobile
-          dynamic-footer.php         ← footer (light/dark condicional)
+          dynamic-header.php         <- navbar com hamburguer mobile
+          dynamic-footer.php         <- footer (light/dark condicional)
         page-templates/
-          page-home.php              ← template: Página Inicial
-          page-mural.php             ← template: Mural de Avisos
-          page-noticias.php          ← template: Notícias
-          page-atas.php              ← template: Atas e Transparência
-        single-aviso.php             ← página individual de aviso
-        single-noticia.php           ← página individual de notícia
-        single-ata.php               ← página individual de ata
+          page-home.php              <- template: Página Inicial
+          page-mural.php             <- template: Mural de Avisos
+          page-noticias.php          <- template: Notícias
+          page-atas.php              <- template: Atas e Transparência
+        single-aviso.php             <- página individual de aviso
+        single-noticia.php           <- página individual de notícia
+        single-ata.php               <- página individual de ata
 
   sql/
-    local.sql                        ← dump atual do banco
+    local.sql                        <- dump atual do banco
 ```
 
 ### Custom Post Types
@@ -165,22 +178,75 @@ Registrados pelo plugin `ambc-core`:
 | `ata_tipo` | string | `ordinaria` ou `extraordinaria` |
 | `ata_arquivo` | string (URL) | URL do PDF na biblioteca de mídia |
 
+---
+
 ### Como Rodar Localmente
 
-1. Instale o [Local by Flywheel](https://localwp.com/)
-2. Clone o repositório na pasta de sites do Local
-3. Importe o banco via WP-CLI:
-   ```bash
-   wp db import app/sql/local.sql
-   ```
-4. Acesse `http://ambc-cloude.local` no navegador
-5. Painel admin: `http://ambc-cloude.local/wp-admin`
+O site usa o **Local** (by WP Engine) como ambiente de desenvolvimento — a forma mais simples de rodar WordPress localmente sem configurar servidor manualmente.
+
+#### 1. Instale o Local
+
+Baixe e instale em [localwp.com](https://localwp.com/). Disponível para Windows, Mac e Linux, gratuito.
+
+#### 2. Clone o repositório
+
+```bash
+git clone https://github.com/AgoraAMBC/AMBC_WP_Teste.git
+```
+
+#### 3. Crie um novo site no Local
+
+1. Abra o Local e clique em **+** (novo site)
+2. Escolha **"Create a new site"**
+3. Dê o nome **`ambc-cloude`** (mantém a URL `ambc-cloude.local`)
+4. Selecione: PHP 8.x · MySQL 8.x · Apache ou Nginx
+5. Defina qualquer usuário/senha de admin — será substituído pelo banco importado
+6. Clique em **Add Site** e aguarde
+
+#### 4. Substitua os arquivos
+
+Após o Local criar o site:
+
+1. Clique com botão direito no site → **"Reveal in Finder/Explorer"**
+2. Navegue até `app/public/`
+3. Copie os arquivos do repositório para dentro dessa pasta, substituindo os existentes
+
+#### 5. Importe o banco de dados
+
+Com o site **iniciado** no Local, clique em **"Open Site Shell"** e execute:
+
+```bash
+wp db import app/sql/local.sql
+```
+
+Ou via Adminer (botão **"Database"** no Local):
+
+1. Selecione o banco `local`
+2. Clique em **"SQL Command"**
+3. Cole o conteúdo de `app/sql/local.sql` e execute
+
+#### 6. Acesse o site
+
+- **Site:** [http://ambc-cloude.local](http://ambc-cloude.local)
+- **Painel admin:** [http://ambc-cloude.local/wp-admin](http://ambc-cloude.local/wp-admin)
+
+Use as credenciais que estavam no banco importado. Se não souber a senha, redefina via shell do Local:
+
+```bash
+wp user update 1 --user_pass=nova_senha
+```
+
+---
 
 ### Backup do Banco
+
+Para salvar o estado atual antes de fazer alterações:
 
 ```bash
 wp db export app/sql/local.sql
 ```
+
+---
 
 ### Paleta de Cores
 
